@@ -13,19 +13,17 @@ Examples
 
 To send a GELF message:
    
-    GelfMessage message = new GelfMessage("Short message", "Long message", new Date().getTime()/1000L, "1");
-    GelfSender gelfSender = new GelfSender("localhost", 12201);
+    GelfMessage message = new GelfMessage("Short message", "Long message", new Date(), "1");
+    GelfSender gelfSender = new GelfSender("localhost");
     if (message.isValid()) {
        gelfSender.sendMessage(message)
     }
 
 To send a GELF message with additional fields:
    
-    GelfMessage message = new GelfMessage("Short message", "Long message", new Date().getTime()/1000L, "1");
-    Map<String,Object> additonalFields = message.getAdditonalFields();
-    additonalFields.put("cat", "LOLCAT");
-    additonalFields.put("quote", "Can I haz cheezburger?");
-    GelfSender gelfSender = new GelfSender("localhost", 12201);
+    GelfMessage message = new GelfMessage("Short message", "Long message", new Date(), "1");
+    message.addField("id", "LOLCAT").addField("_id", "typos in my closet");
+    GelfSender gelfSender = new GelfSender("localhost");
     if (message.isValid()) {
        gelfSender.sendMessage(message)
     }
@@ -39,6 +37,8 @@ To use GELF Facility as appender in Log4J (XML format):
 
     <appender name="graylog" class="org.graylog2.log.GelfAppender">
         <param name="graylogHost" value="192.168.0.201"/>
+        <param name="originHost" value="my.machine.example.com"/>
+        <param name="facility" value="gelf-java"/>
         <param name="Threshold" value="INFO"/>
         <layout class="org.apache.log4j.PatternLayout">
             <param name="ConversionPattern" value="%d |%t|%c{2}| %-5p - %m%n"/>
@@ -50,7 +50,20 @@ and then add it as a one of appenders:
     <root>
         <priority value="INFO"/>
         <appender-ref ref="graylog"/>
-    </root>    
+    </root>
+
+Or, in the log4j.properties format:
+
+    # Define the graylog2 destination
+    log4j.appender.graylog2=org.graylog2.log.GelfAppender
+    log4j.appender.graylog2.graylogHost=graylog2.example.com
+    log4j.appender.graylog2.originHost=my.machine.example.com
+    log4j.appender.graylog2.facility=gelf-java
+    log4j.appender.graylog2.layout=org.apache.log4j.PatternLayout
+    log4j.appender.graylog2.layout.ConversionPattern=%d |%t|%c{2}| %-5p - %m%n
+
+    # Send all INFO logs to graylog2
+    log4j.rootLogger=INFO, graylog2
 
   
 What is GELF
