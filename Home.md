@@ -38,8 +38,11 @@ To use GELF Facility as appender in Log4J (XML format):
     <appender name="graylog" class="org.graylog2.log.GelfAppender">
         <param name="graylogHost" value="192.168.0.201"/>
         <param name="originHost" value="my.machine.example.com"/>
+        <param name="extractStacktrace" value="true"/>
+        <param name="addExtendedInformation" value="true"/>
         <param name="facility" value="gelf-java"/>
         <param name="Threshold" value="INFO"/>
+        <param name="additionalFields" value="{'environment': 'DEV', 'application': 'MyAPP'}"/>
         <layout class="org.apache.log4j.PatternLayout">
             <param name="ConversionPattern" value="%d |%t|%c{2}| %-5p - %m%n"/>
         </layout>
@@ -61,6 +64,7 @@ Or, in the log4j.properties format:
     log4j.appender.graylog2.facility=gelf-java
     log4j.appender.graylog2.layout=org.apache.log4j.PatternLayout
     log4j.appender.graylog2.layout.ConversionPattern=%d |%t|%c{2}| %-5p - %m%n
+    log4j.appender.graylog2.additionalFields={'environment': 'DEV', 'application': 'MyAPP'}
 
     # Send all INFO logs to graylog2
     log4j.rootLogger=INFO, graylog2
