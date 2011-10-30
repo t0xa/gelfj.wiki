@@ -14,18 +14,20 @@ Examples
 To send a GELF message:
    
     GelfMessage message = new GelfMessage("Short message", "Long message", new Date(), "1");
+    message.setHost("origin-host");
     GelfSender gelfSender = new GelfSender("localhost");
     if (message.isValid()) {
-       gelfSender.sendMessage(message)
+       gelfSender.sendMessage(message);
     }
 
 To send a GELF message with additional fields:
    
     GelfMessage message = new GelfMessage("Short message", "Long message", new Date(), "1");
+    message.setHost("origin-host");
     message.addField("id", "LOLCAT").addField("_id", "typos in my closet");
     GelfSender gelfSender = new GelfSender("localhost");
     if (message.isValid()) {
-       gelfSender.sendMessage(message)
+       gelfSender.sendMessage(message);
     }
 
 Log4j appender
