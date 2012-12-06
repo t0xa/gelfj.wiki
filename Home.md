@@ -6,7 +6,7 @@ It's very simple GELF implementation in pure Java with the log4j appender. It su
 How to use GELFJ
 ----------------
 
-Grab latest JAR from the [downloads section](https://github.com/t0xa/gelfj/downloads) and drop it into your classpath.
+Grab latest JAR from the [downloads section](https://github.com/t0xa/gelfj/downloads) and drop it into your classpath.  You will also need com.googlecode.json-simple, json-simple and log4j.
 
 Examples
 --------
