@@ -5,8 +5,18 @@ It's very simple GELF implementation in pure Java with the log4j appender. It su
 
 How to use GELFJ
 ----------------
+Add the following dependency section to your pom.xml:
 
-Grab latest JAR from the [downloads section](https://github.com/t0xa/gelfj/downloads) and drop it into your classpath.  You will also need com.googlecode.json-simple, json-simple and log4j.
+    <dependencies>
+      ...
+      <dependency>
+        <groupId>org.graylog2</groupId>
+        <artifactId>gelfj</artifactId>
+        <version>1.1.7</version>
+        <scope>compile</scope>
+      </dependency>
+      ...
+    </dependencies>
 
 Examples
 --------
